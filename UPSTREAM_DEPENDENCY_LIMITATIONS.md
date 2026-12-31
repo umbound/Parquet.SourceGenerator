@@ -1,13 +1,13 @@
 # Upstream Dependency Limitations
 
-## Upstream Fork & Tracking Pipeline (`rtkelly-labs/parquet-dotnet`)
+## Upstream Fork & Tracking Pipeline (`umbound/Lake.Parquet`)
 
 To prototype, verify, and stage enhancements addressing the architectural limitations below, an official fork is maintained at:
-**[rtkelly-labs/parquet-dotnet](https://github.com/rtkelly-labs/parquet-dotnet)** (forked from `aloneguid/parquet-dotnet`).
+**[umbound/Lake.Parquet](https://github.com/umbound/Lake.Parquet)** (forked from `aloneguid/parquet-dotnet`).
 
 ### Policy & Contribution Guidelines
 Upstream `aloneguid/parquet-dotnet` maintains an explicit policy against LLM-generated pull requests, issues, and discussions, welcoming users to maintain independent forks. Consequently:
-- `rtkelly-labs/parquet-dotnet` serves as the primary repository for staging, validating, and testing fixes against `Parquet.SourceGenerator`.
+- `umbound/Lake.Parquet` serves as the primary repository for staging, validating, and testing fixes against `Parquet.SourceGenerator`.
 - Any pull requests submitted upstream to `aloneguid/parquet-dotnet` must be authored, reviewed, and submitted manually by human maintainers.
 
 ### Targeted Workstreams
@@ -193,7 +193,7 @@ data) but cannot remove the per-row `char[]` that Parquet.Net allocates undernea
 The upstream API that would close the gap is a `ReadRawAsync<ReadOnlyMemory<byte>>` (or a
 `ReadUtf8Async(DataField, Memory<ReadOnlyMemory<byte>>, …)`) that hands out slices of a single
 pooled page buffer. A byte-keyed `Utf8StringDeduplicator` prototype is preserved in
-[Git history](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/898a9ed0d31eedba7262b83d05530bc19432b07b/test/Parquet.SourceGenerator.Tests/Utf8StringDeduplicatorPrototypeTests.cs).
+[Git history](https://github.com/umbound/Parquet.SourceGenerator/blob/898a9ed0d31eedba7262b83d05530bc19432b07b/test/Parquet.SourceGenerator.Tests/Utf8StringDeduplicatorPrototypeTests.cs).
 Its tests were removed from the required suite in #614 because the generated reader never used
 it: feeding it would require round-tripping through `string` and defeat the purpose. An upstream
 byte-level API would enable integration and behavioural tests of the emitted reader.

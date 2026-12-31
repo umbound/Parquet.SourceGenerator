@@ -47,7 +47,7 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** package
 - **Semver:** additive-minor
-- **Issue:** [#723](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/723)
+- **Issue:** [#723](https://github.com/umbound/Parquet.SourceGenerator/issues/723)
 - **Change:** Added `GetFooterStartAsync(Stream stream, CancellationToken cancellationToken = default)` static method to `ParquetDecompressionGuardStream` in `Parquet.SourceGenerator.Runtime`.
 - **Rationale:** Previously, ~55 lines of footer length reading and boundary validation were emitted into every generated model extension class. Centralizing this helper in `ParquetDecompressionGuardStream` eliminates duplicated boilerplate across all emitted models while maintaining full compatibility.
 
@@ -55,7 +55,7 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** package
 - **Semver:** additive-minor
-- **Issue:** [#721](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/721)
+- **Issue:** [#721](https://github.com/umbound/Parquet.SourceGenerator/issues/721)
 - **Change:** Added `StringDeduplicator` struct to `Parquet.SourceGenerator.Runtime`. It provides an L1 open-addressed hash table for string deduplication with SIMD-accelerated comparison and BCL `string.GetHashCode(ReadOnlySpan<char>, StringComparison.Ordinal)` hashing on modern runtimes with FNV-1a fallback on netstandard2.0. Marked `[EditorBrowsable(EditorBrowsableState.Never)]`.
 - **Rationale:** Previously, ~350 lines of string deduplicator struct, open-addressing table, and scalar char-by-char comparison loops were emitted into every generated class with string properties. Compiling this in `Parquet.SourceGenerator.Runtime` eliminates code duplication across models, drops emitted ELOC by ~200 lines per string model, and accelerates deduplication using SIMD `SequenceEqual` and BCL hashing.
 
@@ -64,7 +64,7 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** package
 - **Semver:** additive-minor
-- **Issue:** [#720](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/720)
+- **Issue:** [#720](https://github.com/umbound/Parquet.SourceGenerator/issues/720)
 - **Change:** Added `ParquetDecompressionGuardStream` to `Parquet.SourceGenerator.Runtime`. It provides a seekable read wrapper that validates Thrift compact-protocol page headers and file metadata footer counts before allocating or decompressing hostile pages. Marked `[EditorBrowsable(EditorBrowsableState.Never)]`.
 - **Rationale:** Previously, ~675 lines of Thrift compact-protocol parsing and decompression stream guarding were emitted into every generated file/class. Compiling this once into `Parquet.SourceGenerator.Runtime` eliminates hundreds of duplicated lines per generated model, drops emitted ELOC by ~600 lines per model, and accelerates compilation without changing safety guarantees.
 
@@ -73,7 +73,7 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** package
 - **Semver:** additive-minor
-- **Issue:** [#725](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/725)
+- **Issue:** [#725](https://github.com/umbound/Parquet.SourceGenerator/issues/725)
 - **Change:** Renamed package and assembly `Parquet.SourceGenerator.Attributes` to `Parquet.SourceGenerator.Runtime` while retaining the `Parquet.SourceGenerator` root namespace.
 - **Rationale:** The companion package is not merely an attribute annotation library; it contains runtime execution logic (`VectorizedColumnTransforms`, `NullableColumnExtractor`, `ParquetSerializerOptions`) and provides the foundation for hoisting common runtime utilities (`DecompressionGuardStream`, `StringDeduplicator`, `FormatOptionsMapper`). Transitioning the assembly name to `Parquet.SourceGenerator.Runtime` accurately represents the runtime engine while keeping consumer namespaces unchanged.
 
@@ -102,7 +102,7 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** package
 - **Semver:** additive-minor
-- **Issue:** [#592](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/592), part of tracker [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477), [#583](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/583)
+- **Issue:** [#592](https://github.com/umbound/Parquet.SourceGenerator/issues/592), part of tracker [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477), [#583](https://github.com/umbound/Parquet.SourceGenerator/issues/583)
 - **Change:** Promoted all 57 entries from `src/Parquet.SourceGenerator.Attributes/PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt`, establishing the frozen 0.1 baseline of 101 public package signatures across all 13 public types. `PublicAPI.Unshipped.txt` is now empty (retaining `#nullable enable`).
 - **Rationale:** Prior to 0.1, new attributes, enums, options, and statistics members resided in `PublicAPI.Unshipped.txt` where evolutionary changes and trims could occur without breaking-change violations against a shipped baseline. With all 0.1 API contractions, trims (#584–#587), and classifications (#482, #589) completed, the entire public surface of `Parquet.SourceGenerator.Attributes` is formally shipped. Any subsequent modification to a member in `PublicAPI.Shipped.txt` will now be enforced as `breaking-major` under docs/18.
 
@@ -110,8 +110,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** generated-shape
 - **Semver:** generated-shape
-- **Issue:** [#588](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/588), completing the second half
-  of [#459](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/459), tracker [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477)
+- **Issue:** [#588](https://github.com/umbound/Parquet.SourceGenerator/issues/588), completing the second half
+  of [#459](https://github.com/umbound/Parquet.SourceGenerator/issues/459), tracker [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477)
 - **Change:** Introduced `src/api/emitted-api-budgets.txt` containing checked-in ceiling budgets for emitted
   consumer API shapes (flat/sorted <= 40 members, <= 36 parameters; compound <= 20 members, <= 20 parameters;
   legacy <= 10 members, <= 15 parameters). Governed by `scripts/DerivedOutputs.cs`, unit-tested by
@@ -124,8 +124,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** generated-shape
 - **Semver:** additive-minor
-- **Issue:** [#589](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/589), [#482](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/482),
-  [#583](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/583), tracker [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477)
+- **Issue:** [#589](https://github.com/umbound/Parquet.SourceGenerator/issues/589), [#482](https://github.com/umbound/Parquet.SourceGenerator/issues/482),
+  [#583](https://github.com/umbound/Parquet.SourceGenerator/issues/583), tracker [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477)
 - **Change:** Added golden model `ArrowOrder` to `GoldenCorpus`, exposing the conditionally emitted
   `WriteParquetRowGroupAsync(ParquetWriter, RecordBatch, ...)` in derived `.api.txt` and shape summaries
   (33 members, 32 parameters). Formally classified Arrow RecordBatch ingestion as **Optional Integration**
@@ -140,8 +140,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** generated-shape
 - **Semver:** breaking-major
-- **Issue:** [#512](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/512), part of tracker
-  [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477), [#505](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/505)
+- **Issue:** [#512](https://github.com/umbound/Parquet.SourceGenerator/issues/512), part of tracker
+  [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477), [#505](https://github.com/umbound/Parquet.SourceGenerator/issues/505)
 - **Change:** `WriteParquetBatchedAsync` is removed from code generation on both modern and legacy emitters.
   The row-writing overload `WriteParquetAsync(this IEnumerable<T> items, Stream stream, ParquetSerializerOptions? options = null, CancellationToken cancellationToken = default)`
   widens from `IReadOnlyCollection<T>` (modern) / `IReadOnlyList<T>` (legacy) to `IEnumerable<T>`. When the collection size is within
@@ -158,8 +158,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** unshipped
 - **Semver:** breaking-major
-- **Issue:** [#584](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/584), part of tracker
-  [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477)
+- **Issue:** [#584](https://github.com/umbound/Parquet.SourceGenerator/issues/584), part of tracker
+  [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477)
 - **Change:** `ParquetPruneStatistics` changed from `public` to `internal` (removing 16 entries from
   `PublicAPI.Unshipped.txt`). `ReadParquetBy{Key}Async` and `ReadParquet{Key}RangeAsync` emitted on
   `<Model>ParquetExtensions` are removed. Key point-lookups and range queries are expressed using the
@@ -177,8 +177,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** unshipped
 - **Semver:** breaking-major
-- **Issue:** [#587](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/587), part of tracker
-  [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477)
+- **Issue:** [#587](https://github.com/umbound/Parquet.SourceGenerator/issues/587), part of tracker
+  [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477)
 - **Change:** Removed `ParquetGeneratorFeatureLevel` enum (3 values: `Level1Flat`, `Level2CompoundPreview`,
   `Level3ModernCSharp`) and `ParquetGeneratorOptionsAttribute` from `Parquet.SourceGenerator.Attributes`.
   Replaced with the MSBuild property `<ParquetGeneratorFlatOnly>true</ParquetGeneratorFlatOnly>`. Retired
@@ -193,8 +193,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** unshipped
 - **Semver:** breaking-major
-- **Issue:** [#586](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/586), part of tracker
-  [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477)
+- **Issue:** [#586](https://github.com/umbound/Parquet.SourceGenerator/issues/586), part of tracker
+  [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477)
 - **Change:** `ParquetColumnStatistics(bool, T, bool, T, long?, long?)` constructor, the static class
   `ParquetColumnStatistics`, and its `FromRaw<T>(object?, object?, long?, long?)` projection helper are
   annotated with `[EditorBrowsable(EditorBrowsableState.Never)]`.
@@ -212,8 +212,8 @@ The rule, the three surfaces and the author process are in
 
 - **Surface:** emitted
 - **Semver:** breaking-major
-- **Issue:** [#585](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/585), part of tracker
-  [#477](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/477)
+- **Issue:** [#585](https://github.com/umbound/Parquet.SourceGenerator/issues/585), part of tracker
+  [#477](https://github.com/umbound/Parquet.SourceGenerator/issues/477)
 - **Change:** `public static readonly global::Parquet.Schema.ParquetSchema Schema` on generated
   `<Model>ParquetExtensions` is now `internal static readonly`.
 - **Rationale:** `ParquetSchema` is an external dependency type that differs per backend (Parquet.Net 6
@@ -370,7 +370,7 @@ The rule, the three surfaces and the author process are in
   the types that carried them. The stable terminals are `ToArrayAsync(CancellationToken)` and
   `AsAsyncEnumerable(CancellationToken)`; `Batches(CancellationToken)` is unchanged (#369).
 - **Rationale:** `List<T>` versus `T[]` is a collection preference, not a storage-engine capability
-  ([47](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/47-0.1-CONTRACT-AND-DESIGN-GOALS.md) §4.2). The array terminal already pre-sizes from the
+  ([47](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/47-0.1-CONTRACT-AND-DESIGN-GOALS.md) §4.2). The array terminal already pre-sizes from the
   footer row counts, so a caller who wants a list pays one copy (`.ToList()` /
   `new List<T>(array)`), which is what the memory and parallel `ToListAsync` paths already did
   internally. The stream `ToListAsync` was a second full materialising body per model that
@@ -398,7 +398,7 @@ The rule, the three surfaces and the author process are in
   cancellationToken = default) -> IAsyncEnumerable<T>` and `Batches(CancellationToken
   cancellationToken = default) -> IAsyncEnumerable<{T}ParquetExtensions.ColumnBatch>` (flat models).
 - **Semantics chosen for the combinations the old types made unrepresentable** (the choice
-  [47](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/47-0.1-CONTRACT-AND-DESIGN-GOALS.md) §4.2 asks this entry to record). Rule: *the call that
+  [47](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/47-0.1-CONTRACT-AND-DESIGN-GOALS.md) §4.2 asks this entry to record). Rule: *the call that
   completes an unsupported combination throws `NotSupportedException`*; nothing is silently
   degraded. `Parallel()` throws on a stream source (message names `From(ReadOnlyMemory<byte>)`) and
   on a reader with a predicate; `Where()` throws on a parallel reader and on a reader that already
@@ -495,7 +495,7 @@ The rule, the three surfaces and the author process are in
   `items.WriteParquetBatchedAsync(stream, …)` and `{T}ColumnarBatch.WriteParquetAsync(stream, …)`
   all remain public and cover writing a collection, a stream of rows, and caller-owned column
   buffers. The positional `WriteParquetRowGroupColumnarAsync` in particular is defect 8 of
-  [19](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/19-PUBLIC-API-SURFACE.md): adding a property silently re-means every later argument.
+  [19](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/19-PUBLIC-API-SURFACE.md): adding a property silently re-means every later argument.
   The `ParquetWriter`-taking overloads also leaked Parquet.Net's writer type into the 0.1 contract.
   Because generated code is emitted into the consumer's own assembly, `internal` keeps every one of
   these callable by the model's owning project — only downstream assemblies lose them.
@@ -526,7 +526,7 @@ The rule, the three surfaces and the author process are in
 - **Rationale:** Removed from every modern model; the builder already expresses this cell as
   `<Model>Parquet.From(source).ToListAsync(ct)`, with `.WithOptions(options)` and `.Where(predicate)` as members. The builder's stream and memory terminals already delegated here; the bodies stay as the `internal` `ReadListCoreAsync`, outside the contract.
   Keeping both surfaces into `0.1.0` would make the first stable contract the widest one; see
-  [docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
+  [docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
   golden models, #480 removes 66 members and 222 parameter slots in total. The legacy emitter keeps
   its flat reads (#246 declared subset).
 - **Alternatives considered:** keep as forwarders through `0.1.0` (docs/41) — rejected by the #477
@@ -542,7 +542,7 @@ The rule, the three surfaces and the author process are in
 - **Rationale:** Removed from every modern model; the builder already expresses this cell as
   `<Model>Parquet.From(source).ToArrayAsync(ct)`. The bodies stay as the `internal` `ReadArrayCoreAsync`.
   Keeping both surfaces into `0.1.0` would make the first stable contract the widest one; see
-  [docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
+  [docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
   golden models, #480 removes 66 members and 222 parameter slots in total. The legacy emitter keeps
   its flat reads (#246 declared subset).
 - **Alternatives considered:** keep as forwarders through `0.1.0` (docs/41) — rejected by the #477
@@ -558,7 +558,7 @@ The rule, the three surfaces and the author process are in
 - **Rationale:** Removed from every modern model; the builder already expresses this cell as
   `<Model>Parquet.From(source).AsAsyncEnumerable(ct)`; the name also carried defect 1 of docs/19 ("Stream" denoting both source and shape). The bodies stay as the `internal` `ReadEnumerableCoreAsync`.
   Keeping both surfaces into `0.1.0` would make the first stable contract the widest one; see
-  [docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
+  [docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
   golden models, #480 removes 66 members and 222 parameter slots in total. The legacy emitter keeps
   its flat reads (#246 declared subset).
 - **Alternatives considered:** keep as forwarders through `0.1.0` (docs/41) — rejected by the #477
@@ -574,7 +574,7 @@ The rule, the three surfaces and the author process are in
 - **Rationale:** Removed from every modern model; the builder already expresses this cell as
   `<Model>Parquet.From(source).Batches(ct)`, unchanged (batch read ownership is #369). Flat models only. The bodies stay as the `internal` `ReadBatchesCoreAsync`.
   Keeping both surfaces into `0.1.0` would make the first stable contract the widest one; see
-  [docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
+  [docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
   golden models, #480 removes 66 members and 222 parameter slots in total. The legacy emitter keeps
   its flat reads (#246 declared subset).
 - **Alternatives considered:** keep as forwarders through `0.1.0` (docs/41) — rejected by the #477
@@ -590,7 +590,7 @@ The rule, the three surfaces and the author process are in
 - **Rationale:** Removed from every modern model; the builder already expresses this cell as
   `<Model>Parquet.From(bytes).Parallel().ToListAsync(ct)`. The memory body stays as the `internal` `ReadParallelListCoreAsync`. The `Stream` overload is deleted with its body: it read sequentially (defect 5 of docs/19), nothing delegated to it, and the builder already states the same fact by offering no `Parallel()` on the stream source.
   Keeping both surfaces into `0.1.0` would make the first stable contract the widest one; see
-  [docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
+  [docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
   golden models, #480 removes 66 members and 222 parameter slots in total. The legacy emitter keeps
   its flat reads (#246 declared subset).
 - **Alternatives considered:** keep as forwarders through `0.1.0` (docs/41) — rejected by the #477
@@ -606,7 +606,7 @@ The rule, the three surfaces and the author process are in
 - **Rationale:** Removed from every modern model; the builder already expresses this cell as
   `<Model>Parquet.From(bytes).Parallel().ToArrayAsync(ct)`. The memory body stays as the `internal` `ReadParallelArrayCoreAsync`; the sequential `Stream` overload is deleted, as for `ReadParquetParallelAsync`.
   Keeping both surfaces into `0.1.0` would make the first stable contract the widest one; see
-  [docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
+  [docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md), which supersedes docs/41. Measured across the six modern
   golden models, #480 removes 66 members and 222 parameter slots in total. The legacy emitter keeps
   its flat reads (#246 declared subset).
 - **Alternatives considered:** keep as forwarders through `0.1.0` (docs/41) — rejected by the #477
@@ -740,11 +740,11 @@ The rule, the three surfaces and the author process are in
   execution into method names — twelve members for a four-axis grid, heading for forty-five once
   #146, #148 and #178 land. Each axis becomes a member instead, so a new axis adds members linearly
   rather than multiplying names. The full argument is in
-  [docs/19](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/19-PUBLIC-API-SURFACE.md) decision D2.
+  [docs/19](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/19-PUBLIC-API-SURFACE.md) decision D2.
 
   Purely additive: no existing member changes or is removed. The flat `Read*` methods remain and are
   what the builders delegate to through the `0.1.0` compatibility window, per docs/19 decision D3.
-  Remove them only after the later removal gate in [document 41](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/41-FLAT-READ-FREEZE-SCOPE-262.md).
+  Remove them only after the later removal gate in [document 41](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/41-FLAT-READ-FREEZE-SCOPE-262.md).
 
   The structs are type-state rather than one builder validating at runtime, so the grid's four empty
   cells are absent members rather than members that throw: no `Parallel()` on a stream source, no
@@ -781,7 +781,7 @@ The rule, the three surfaces and the author process are in
   for the same concept is the discoverability defect #216 catalogues, not a fix for it.
 - **Note:** pre-1.0 break. `0.0.x` permits it without a major bump; the bucket records that the
   call was made deliberately. The rule it applies is
-  [19 - Public API Surface](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/19-PUBLIC-API-SURFACE.md).
+  [19 - Public API Surface](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/19-PUBLIC-API-SURFACE.md).
 
 ### 2026-09-10 — `WriteParquetBatchedAsync(...)` / `WriteParquetAsync(IAsyncEnumerable<T>, ...)`: `rowGroupSize` parameter removed
 

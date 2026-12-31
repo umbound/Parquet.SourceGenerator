@@ -104,7 +104,7 @@ cheap findings, otherwise leave it below `warning` and file it.
 | MA0042 | not run | 62 | Not adopted. Its extra reports (`using` that could be `await using`) are a different check from S6966 |
 
 The `generated-analysis` gate stays at zero findings. The rules left at `suggestion` are a follow-up:
-[#635](https://github.com/rtkelly-labs/Parquet.SourceGenerator/issues/635).
+[#635](https://github.com/umbound/Parquet.SourceGenerator/issues/635).
 
 The seeded violation in `GeneratedCodeAnalysis.cs --self-test` uses CA2007 and MA0004, not an `S`
 rule, so it is unaffected. No test asserted on an `S` rule id. The new rules have no seeded

@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rtkelly-labs/Parquet.SourceGenerator/main/docs/assets/logo.svg" width="220" alt="Parquet.SourceGenerator Logo" />
+  <img src="https://raw.githubusercontent.com/umbound/Parquet.SourceGenerator/main/docs/assets/logo.svg" width="220" alt="Parquet.SourceGenerator Logo" />
 </p>
 
 # Parquet.SourceGenerator
 
-[![Build & E2E Status](https://github.com/rtkelly-labs/Parquet.SourceGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/rtkelly-labs/Parquet.SourceGenerator/actions/workflows/ci.yml)
+[![Build & E2E Status](https://github.com/umbound/Parquet.SourceGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/umbound/Parquet.SourceGenerator/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-docs.ryankelly.dev-blue.svg)](https://docs.ryankelly.dev/parquet-sourcegenerator)
 [![NuGet](https://img.shields.io/nuget/v/Parquet.SourceGenerator.svg)](https://www.nuget.org/packages/Parquet.SourceGenerator)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/umbound/Parquet.SourceGenerator/blob/main/LICENSE)
 
 A high-performance, zero-reflection C# Roslyn source generator that emits strongly-typed Parquet serializers and deserializers at compile time, targeting [Parquet.Net](https://github.com/aloneguid/parquet-dotnet) low-level columnar primitives.
 
@@ -252,7 +252,7 @@ rather than being silently degraded: `.Parallel()` on a `Stream` source (buffer 
 `From(ReadOnlyMemory<byte>)`); `.Parallel()` together with `.Where(...)`; `AsAsyncEnumerable()` or
 `AsBatches()` after `.Parallel()` (streaming is sequential); and `AsBatches()` after `.Where(...)`. The
 flat `ReadParquet*Async` methods were removed before `0.1.0`; the mapping is in [CHANGELOG.md](CHANGELOG.md) and the decision in
-[docs/48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md). The `Parquet.SourceGenerator.Legacy` package has no
+[docs/48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md). The `Parquet.SourceGenerator.Legacy` package has no
 builder and keeps its flat `ReadParquetAsync` / `ReadParquetArrayAsync`.
 
 `AsBatches()` is emitted for flat models only (no nested structs, lists or maps) and allocates no domain objects.
@@ -353,7 +353,7 @@ The Roslyn analyzer enforces correct usage at compile time, catching errors befo
 public record Metric(int Id); 
 ```
 
-Full details on every diagnostic rule (`PARQ001` to `PARQ016`), with examples and fixes, are documented in **[`docs/reference/compiler-diagnostics.md`](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/docs/reference/compiler-diagnostics.md)**:
+Full details on every diagnostic rule (`PARQ001` to `PARQ016`), with examples and fixes, are documented in **[`docs/reference/compiler-diagnostics.md`](https://github.com/umbound/Parquet.SourceGenerator/blob/main/docs/reference/compiler-diagnostics.md)**:
 - `PARQ001`: Type must be declared `partial`
 - `PARQ002`: Duplicate `[ParquetColumn]` column names detected
 - `PARQ005`: Invalid `[ParquetDecimal]` precision or scale
@@ -398,7 +398,7 @@ To enable Native AOT in your application:
 </PropertyGroup>
 ```
 
-> 📖 For a deep dive into CoreCLR type system mechanics, `Nullable<T>` value type sharing, and runtime directives, see **[`docs/guides/native-aot.md`](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/docs/guides/native-aot.md)**.
+> 📖 For a deep dive into CoreCLR type system mechanics, `Nullable<T>` value type sharing, and runtime directives, see **[`docs/guides/native-aot.md`](https://github.com/umbound/Parquet.SourceGenerator/blob/main/docs/guides/native-aot.md)**.
 
 ---
 
@@ -434,7 +434,7 @@ OrderEventParquetExtensions.WriteParquetRowGroupAsync(writer, recordBatch);
   `ArrayPool` rental. Nullable columns derive their definition levels from the Arrow validity
   bitmap and produce byte-identical files to the POCO path.
 - **Supported floor:** Apache.Arrow `23.0.0`. Full mapping table and rejection rules in
-  **[`docs/reference/compatibility-matrix.md`](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/docs/reference/compatibility-matrix.md#apache-arrow-recordbatch-ingestion-optional-integration)**.
+  **[`docs/reference/compatibility-matrix.md`](https://github.com/umbound/Parquet.SourceGenerator/blob/main/docs/reference/compatibility-matrix.md#apache-arrow-recordbatch-ingestion-optional-integration)**.
 
 ---
 
@@ -472,7 +472,7 @@ OrderEventParquetExtensions.WriteParquetRowGroupAsync(writer, recordBatch);
 | 🧪 **[Parquet Compatibility Matrix](docs/reference/compatibility-matrix.md)** | Supported format envelope, producer/consumer boundaries, and type matrix. |
 | ⚠️ **[Known Limitations](docs/reference/known-limitations.md)** | Active platform boundaries, type constraints, and upstream caveats. |
 | 📊 **[Full Benchmarks Report](docs/reference/benchmarks.md)** | Multi-scale sweeps (1k, 10k, 100k, 1M rows) and real-world datasets. |
-| 🎯 **[0.1 Milestone & Release Tracking](https://github.com/rtkelly-labs/Parquet.SourceGenerator/milestones)** | GitHub release gates, blocker tracking, and milestone index. |
+| 🎯 **[0.1 Milestone & Release Tracking](https://github.com/umbound/Parquet.SourceGenerator/milestones)** | GitHub release gates, blocker tracking, and milestone index. |
 | 🔭 **[Vision & Design Tenets](docs/vision.md)** | Core mission, reflection bottlenecks, and the Member Test. |
 | 🏛️ **[System Architecture](docs/architecture/overview.md)** | Subsystem pipeline, Roslyn caching, and buffer recycling. |
 
@@ -482,10 +482,10 @@ OrderEventParquetExtensions.WriteParquetRowGroupAsync(writer, recordBatch);
 
 Contributions are welcome! Please review our community guidelines:
 
-- 📖 **[Contributing Guide](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/CONTRIBUTING.md)**: Build setup, testing, and PR guidelines.
-- 📜 **[Code of Conduct](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/CODE_OF_CONDUCT.md)**: Community standards.
-- 🛡️ **[Security Policy](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/SECURITY.md)**: Vulnerability disclosure.
-- 📝 **[Changelog](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/CHANGELOG.md)**: Release history and notes.
+- 📖 **[Contributing Guide](https://github.com/umbound/Parquet.SourceGenerator/blob/main/CONTRIBUTING.md)**: Build setup, testing, and PR guidelines.
+- 📜 **[Code of Conduct](https://github.com/umbound/Parquet.SourceGenerator/blob/main/CODE_OF_CONDUCT.md)**: Community standards.
+- 🛡️ **[Security Policy](https://github.com/umbound/Parquet.SourceGenerator/blob/main/SECURITY.md)**: Vulnerability disclosure.
+- 📝 **[Changelog](https://github.com/umbound/Parquet.SourceGenerator/blob/main/CHANGELOG.md)**: Release history and notes.
 
 To build from source:
 
@@ -499,4 +499,4 @@ dotnet build Parquet.SourceGenerator.slnx --configuration Release
 
 ## 📄 License
 
-This project is licensed under the [MIT License](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/main/LICENSE).
+This project is licensed under the [MIT License](https://github.com/umbound/Parquet.SourceGenerator/blob/main/LICENSE).

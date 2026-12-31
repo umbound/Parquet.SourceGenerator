@@ -49,7 +49,7 @@ separate compatibility decision is made.
 
 The two backends therefore read differently on purpose. The modern backend's only read surface is
 the builder (`<Model>Parquet.From(...)`); its flat `ReadParquet*Async` methods were removed before
-`0.1.0` (#480, [document 48](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md)). The classic backend has no builder, so its
+`0.1.0` (#480, [document 48](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/48-FLAT-READ-REMOVAL-480.md)). The classic backend has no builder, so its
 flat `ReadParquetAsync` and `ReadParquetArrayAsync` stay: they are its declared read subset.
 
 This is a product boundary, not an accidental emitter gap. `BackendCompatibilityPolicyTests` checks
@@ -102,7 +102,7 @@ enabled. In an oblivious context, reference types remain conservatively optional
 | Reference types without an accessible parameterless constructor | Unsupported | Rejected by `PARQ008` |
 | Positional records | Unsupported | Rejected when no accessible parameterless construction is available |
 
-The backend-specific boundary in [document 42](https://github.com/rtkelly-labs/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/42-NESTED-BACKEND-SCOPE-176.md) qualifies these rows:
+The backend-specific boundary in [document 42](https://github.com/umbound/Parquet.SourceGenerator/blob/e4d46b90cee76d9b3cee0b0fd0452aa386415ef1/docs/42-NESTED-BACKEND-SCOPE-176.md) qualifies these rows:
 modern generated nested paths are limited to the tested golden models, while classic generated models
 remain flat-only. Native AOT evidence is currently limited to flat models.
 

@@ -131,5 +131,5 @@ The documentation is organized into four distinct sections:
 
 ## 🎯 Release Status & Governance
 
-- **Milestone & Release Tracking**: **[GitHub 0.1 Milestone](https://github.com/rtkelly-labs/Parquet.SourceGenerator/milestones)** (Tracks release gates, blocking issues, and roadmap).
+- **Milestone & Release Tracking**: **[GitHub 0.1 Milestone](https://github.com/umbound/Parquet.SourceGenerator/milestones)** (Tracks release gates, blocking issues, and roadmap).
 - **Public API Change Ledger**: **[docs/api/LEDGER.md](api/LEDGER.md)** (Governed by `PARQAPI002`).
