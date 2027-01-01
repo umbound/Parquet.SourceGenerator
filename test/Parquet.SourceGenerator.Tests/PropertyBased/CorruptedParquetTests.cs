@@ -308,14 +308,17 @@ public sealed class CorruptedParquetTests
             CancellationToken.None
         );
 
-        Task finished = await Task.WhenAny(read, Task.Delay(ReadTimeout + TimeSpan.FromSeconds(5)));
-        if (finished != read)
+        try
+        {
+            AllocationMeasurementResult<ReadOutcome> measurement = await read.WaitAsync(
+                ReadTimeout + TimeSpan.FromSeconds(5)
+            );
+            return measurement.Result with { AllocatedBytes = measurement.AllocatedBytes };
+        }
+        catch (TimeoutException)
         {
             return new ReadOutcome(null, null, TimedOut: true, 0);
         }
-
-        AllocationMeasurementResult<ReadOutcome> measurement = await read;
-        return measurement.Result with { AllocatedBytes = measurement.AllocatedBytes };
     }
 
     private static async Task<ReadOutcome> ReadAttemptAsync(
